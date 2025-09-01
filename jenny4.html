@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Wedding — Emma & Liam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1015;
+      --paper:#ffffff;
+      --muted:#b7b9c2;
+      --ink:#1e1f26;
+      --gold:#d2b48c;
+      --rose:#e9aeb6;
+      --accent:#c49a6c;
+      --ring:#f5efe6;
+      --glass: rgba(255,255,255,.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:#fff; background: radial-gradient(1200px 800px at 70% -10%, #2b2e3a 0%, var(--bg) 55%),
+                 linear-gradient(180deg, #1a1b22 0%, #0f1015 60%);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+      overflow-x:hidden;
+    }
+
+    /* Magical background animation (stars / sparkles) */
+    .background-canvas{
+      position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; background:transparent;
+    }
+
+    /* Floating hearts (remplace les pétales) */
+    .petals{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0}
+    .petals span{
+      position:absolute; 
+      top:-5vh; 
+      width:16px; 
+      height:16px;
+      background:red;
+      transform: rotate(45deg); /* rotation pour former un cœur */
+      animation: fall 10s linear infinite; /* vitesse moyenne de chute */
+      opacity:.8;
+    }
+
+    /* Chaque cœur est formé avec before/after */
+    .petals span::before,
+    .petals span::after{
+      content:"";
+      position:absolute;
+      width:16px; 
+      height:16px;
+      background:red;
+      border-radius:50%; /* arrondi pour donner la forme du cœur */
+    }
+    .petals span::before{ top:-8px; left:0; }
+    .petals span::after{ top:0; left:-8px; }
+
+    /* Animation de chute verticale + légère rotation */
+    @keyframes fall{
+      0%{transform:translateY(-10vh) rotate(45deg);}
+      100%{transform:translateY(110vh) rotate(405deg);}
+    }
+
+    header.hero{
+      position:relative; 
+      min-height:100vh; 
+      display:grid; 
+      place-items:center; 
+      text-align:center; 
+      padding:4rem 1.25rem; 
+      z-index:1;
+    }
+
+    .hero .card{
+      backdrop-filter:saturate(140%) blur(8px);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.18); 
+      border-radius:28px; 
+      padding:2.5rem 1.25rem; 
+      max-width:920px; 
+      width:100%; 
+      box-shadow:0 30px 60px rgba(0,0,0,.35);
+      position: relative; /* nécessaire pour placer l’image derrière */
+      overflow: hidden;   /* éviter que l’image dépasse */
+    }
+
+    /* Image en arrière-plan avec faible opacité */
+    .hero .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("https://i.postimg.cc/h4dLhJCs/Design-sans-titre-168.png") center/cover no-repeat;
+      opacity: 0.4; /* transparence faible pour que le texte reste lisible */
+      z-index: 0;
+    }
+
+    /* Le contenu doit rester au-dessus de l’image */
+    .hero .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .date-badge{
+      display:inline-block; padding:.5rem .9rem; border-radius:999px; letter-spacing:.12em; font-size:.8rem; text-transform:uppercase;
+      background:linear-gradient(90deg, rgba(255,255,255,.15), rgba(255,255,255,.05)); border:1px solid rgba(255,255,255,.2);
+    }
+
+    .names{font-family:"Playfair Display", serif; font-size:clamp(2.2rem, 6vw, 4rem); margin:.8rem 0 0; line-height:1.1;
+      background:linear-gradient(90deg, #fff, #fbe9d0, #ffffff); -webkit-background-clip:text; background-clip:text; color:transparent;
+      animation: shimmer 8s ease-in-out infinite;
+    }
+    @keyframes shimmer{0%,100%{filter:drop-shadow(0 0 0 rgba(255,255,255,.0))} 50%{filter:drop-shadow(0 6px 24px rgba(255,255,255,.18))}}
+
+    .amp{ font-weight:400; opacity:.8; padding:0 .4rem }
+
+    .subtitle{max-width:60ch; margin:.75rem auto 0; color:var(--muted)}
+
+    .cta-wrap{display:flex; gap:.75rem; justify-content:center; margin:1.2rem 0 0; flex-wrap:wrap}
+    .btn{appearance:none; border:0; cursor:pointer; padding:.85rem 1.1rem; border-radius:14px; font-weight:600}
+    .btn.primary{color:#1b1b1b; background:linear-gradient(180deg,#f9dbc2,#eacaa5);}
+    .btn.ghost{color:#fff; background:transparent; border:1px solid rgba(255,255,255,.25)}
+    .btn:hover{transform:translateY(-1px)}
+
+    .divider{height:1px; width:100%; margin:2rem auto; background:linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent)}
+
+    /* Animated tagline */
+    .tagline{display:block; margin-top:1.25rem; font-weight:500; letter-spacing:.02em; opacity:0; transform:translateY(8px); animation:fadeUp .9s ease .2s forwards}
+    @keyframes fadeUp{to{opacity:1; transform:translateY(0)}}
+
+    /* Image Slider */
+    .section{position:relative; z-index:1; padding:3.5rem 1rem}
+    .section h2{font-family:"Playfair Display", serif; font-size:clamp(1.5rem,3.5vw,2.2rem); margin:0 0 1rem}
+    .section p{color:var(--muted); margin:.25rem 0 2rem}
+
+    .slider{position:relative; max-width:1100px; margin:0 auto; border-radius:20px; overflow:hidden; box-shadow:0 25px 60px rgba(0,0,0,.35); background:#111}
+    .slides{display:flex; transition:transform .6s ease}
+    .slide{min-width:100%; height:58vh; display:grid; place-items:center; background:#000}
+    .slide img{width:100%; height:100%; object-fit:cover; display:block}
+
+    .nav{position:absolute; top:50%; transform:translateY(-50%); border:0; background:rgba(0,0,0,.35); color:#fff; width:44px; height:44px; border-radius:50%; cursor:pointer}
+    .nav:hover{background:rgba(0,0,0,.55)}
+    .prev{left:12px}
+    .next{right:12px}
+
+    .dots{position:absolute; left:50%; bottom:12px; transform:translateX(-50%); display:flex; gap:8px; background:rgba(0,0,0,.28); padding:6px 10px; border-radius:999px}
+    .dot{width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.45); border:0; cursor:pointer}
+    .dot[aria-current="true"]{background:#fff}
+
+    /* Details section */
+    .details{max-width:980px; margin:2rem auto 0; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:1rem}
+    .card-detail{background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.14);
+      border-radius:18px; padding:1rem 1.1rem}
+    .card-detail h3{margin:.2rem 0 .4rem; font-size:1.1rem; font-weight:700}
+    .card-detail p{margin:0; color:var(--muted)}
+
+    footer{padding:3.5rem 1rem; text-align:center; color:var(--muted)}
+    footer .love{display:inline-flex; align-items:center; gap:.45rem; background:rgba(255,255,255,.07); padding:.6rem 1rem; border-radius:999px}
+
+    /* Responsive tweaks */
+    @media (max-width: 640px){
+      .slide{height:52vh}
+      .hero .card{padding:1.75rem 1rem}
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated magical starry background -->
+  <canvas class="background-canvas"></canvas>
+
+  <!-- Floating hearts -->
+  <div class="petals" aria-hidden="true"></div>
+
+  <header class="hero" id="home" role="banner">
+    <div class="card">
+      <span class="date-badge">Saturday • June 21, 2026 • Montreal</span>
+      <h1 class="names" aria-label="Emma and Liam">
+        Jennifer <span class="amp">&</span> Liam
+      </h1>
+      <p class="subtitle">Join us as we celebrate our wedding surrounded by family and friends.</p>
+      <span class="tagline" id="tagline">A day of love, laughter, and happily ever after…</span>
+
+      <div class="cta-wrap">
+        <a class="btn primary" href="#gallery">View Photos</a>
+        <a class="btn ghost" href="#details">Event Details</a>
+      </div>
+
+      
+
+
+
+
+    <div class="divider"></div>
+
+<!-- Section RSVP -->
+<div class="divider"></div>
+
+<!-- Section RSVP -->
+<div class="cta-wrap" style="flex-direction:column; gap:1rem; font-size:.95rem; color:var(--muted); text-align:center;">
+  
+  <!-- Texte au-dessus -->
+  <span style="font-size:1rem; font-weight:500;">Kindly RSVP by May 15</span>
+  
+  <!-- Bouton RSVP (même style que View Photos) -->
+  <a class="btn primary" href="#rsvp" style="width:100%; max-width:300px; margin:0 auto;">
+    RSVP
+  </a>
+</div>
+
+
+  </header>
+
+  <script>
+    // Floating hearts generation (remplace les pétales)
+    const petalsLayer = document.querySelector('.petals');
+    const HEART_COUNT = 25; // nombre de cœurs qui tombent
+    for(let i=0;i<HEART_COUNT;i++){
+      const s = document.createElement('span');
+      s.style.left = Math.random()*100 + 'vw'; // position horizontale aléatoire
+      s.style.animationDelay = (Math.random()*10).toFixed(2)+'s'; // délai aléatoire
+      s.style.animationDuration = (8 + Math.random()*4).toFixed(2)+'s'; // vitesse moyenne
+      s.style.opacity = (0.6 + Math.random()*0.4).toFixed(2); // opacité variable
+      petalsLayer.appendChild(s);
+    }
+
+    // Magical starry background animation
+    const canvas = document.querySelector('.background-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    function resize(){ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const stars = Array.from({length:120}, ()=>({
+      x:Math.random()*w,
+      y:Math.random()*h,
+      r:Math.random()*1.4+0.4,
+      dx:(Math.random()-0.5)*0.1,
+      dy:(Math.random()-0.5)*0.1,
+      twinkle:Math.random()*100
+    }));
+
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      stars.forEach(s=>{
+        s.x += s.dx; s.y += s.dy;
+        if(s.x<0||s.x>w) s.dx*=-1;
+        if(s.y<0||s.y>h) s.dy*=-1;
+        s.twinkle += 0.05;
+        const alpha = 0.5 + Math.sin(s.twinkle)*0.5;
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
